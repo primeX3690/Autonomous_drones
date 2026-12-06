@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIL Telemetry Console</title>
+<style>
+:root{color-scheme:dark;--bg:#08111e;--panel:#111e30;--line:#253951;--ink:#e7f0fb;--muted:#91a5bd;--cyan:#5ad7e8;--green:#73e0a1;--amber:#f4c76a;--red:#ff6e79}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#12243a 0,var(--bg) 60%);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1400px;margin:auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+h1{font-size:clamp(20px,3vw,30px);margin:0;letter-spacing:.04em}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 14px}
+.badge{padding:7px 11px;border:1px solid #735b28;border-radius:20px;background:#302819;color:var(--amber);font-size:11px;font-weight:700;letter-spacing:.06em}
+.connection{color:var(--green);font:12px ui-monospace,monospace}
+.connection.offline{color:var(--red)}
+.layout{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
+.panel{background:linear-gradient(145deg,#142238,#0f1a2a);border:1px solid var(--line);border-radius:11px;padding:16px;box-shadow:0 12px 30px #0003}
+.attitude{grid-column:span 5}.readouts{grid-column:span 3}.trajectory{grid-column:span 4}
+.faults,.system,.sensors,.comms,.integrity{grid-column:span 6}.edges{grid-column:span 7}.failsafe{grid-column:span 5}
+.attitude canvas,.trajectory canvas{display:block;width:100%;height:230px;background:#07101b;border-radius:7px}
+.readout{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #25364b;padding:9px 0}
+.readout:last-child{border:0}.label{color:var(--muted)}.value{font:600 19px ui-monospace,monospace}
+.readout small{color:var(--muted);font-size:11px}
+button{border:1px solid #39516b;background:#182a40;color:var(--ink);padding:11px 9px;border-radius:7px;font:600 12px system-ui;cursor:pointer}
+button:hover{border-color:var(--cyan);background:#20364d}button[aria-pressed=true]{border-color:#9c4e59;background:#3a202a;color:#ffabb0}
+button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.disclaimer{margin:10px 0 0;color:var(--amber);font-size:12px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:12px}.meta div{background:#0b1523;padding:11px;border-radius:7px}.meta strong{display:block;font:600 16px ui-monospace,monospace;margin-top:3px}
+.controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+select{min-width:0;background:#0b1523;border:1px solid #39516b;color:var(--ink);padding:10px;border-radius:7px;font:12px system-ui}
+button.secondary{background:#101b2a;color:var(--muted)}
+.table-wrap{max-height:300px;overflow:auto;border:1px solid #25364b;border-radius:7px}
+table{width:100%;border-collapse:collapse;font:11px/1.35 ui-monospace,monospace}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid #25364b;vertical-align:top}
+th{position:sticky;top:0;background:#16253a;color:var(--muted);z-index:1}
+td:first-child{color:#8fb4d3;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+.status-NOMINAL,.status-PASSED,.status-READY_FOR_SIMULATION{color:var(--green)}
+.status-ACTIVE,.status-FAILED,.status-CRITICAL,.status-SIMULATION_STOPPED{color:var(--red)}
+.status-PROPAGATED,.status-WARNING,.status-SAFE_HOLD_LATCHED{color:var(--amber)}
+.status-STARTUP_INHIBITED{color:var(--red);font-weight:700}
+.event-list{max-height:100px;overflow:auto;color:var(--muted);font:11px/1.5 ui-monospace,monospace;white-space:pre-line}
+.metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.metric{background:#0b1523;padding:12px;border-radius:7px;color:var(--muted);font-size:11px}
+.metric strong{display:block;color:var(--ink);font:600 18px ui-monospace,monospace;margin-top:4px}
+.fault-status{margin-top:10px;color:var(--muted);font:12px ui-monospace,monospace}
+.footer{margin-top:14px;color:var(--muted);font-size:11px}
+@media(max-width:900px){.attitude,.readouts,.trajectory,.faults,.system,.sensors,.comms,.integrity,.edges,.failsafe{grid-column:span 6}}
+@media(max-width:600px){main{padding:13px}.attitude,.readouts,.trajectory,.faults,.system,.sensors,.comms,.integrity,.edges,.failsafe{grid-column:span 12}.controls{grid-template-columns:1fr 1fr}.controls select{grid-column:span 2}.metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div><h1>Research Telemetry Console</h1><div class="connection" id="connection" role="status">CONNECTING TO LOCAL SIL FEED</div></div>
+ <span class="badge">SIMULATION ONLY · NO HARDWARE LINK</span>
+</header>
+<div class="layout">
+ <section class="panel attitude">
+  <h2>Artificial horizon · attitude</h2>
+  <canvas id="horizon" aria-label="Synthetic attitude indicator"></canvas>
+  <div class="meta"><div>ROLL<strong id="roll">—</strong></div><div>PITCH<strong id="pitch">—</strong></div><div>YAW<strong id="yaw">—</strong></div><div>TELEMETRY SEQUENCE<strong id="sequence">—</strong></div></div>
+ </section>
+ <section class="panel readouts">
+  <h2>Flight-data display · synthetic</h2>
+  <div class="readout"><span class="label">Airspeed</span><span class="value" id="airspeed">—</span></div>
+  <div class="readout"><span class="label">Altitude</span><span class="value" id="altitude">—</span></div>
+  <div class="readout"><span class="label">Latitude</span><span class="value" id="latitude">—</span></div>
+  <div class="readout"><span class="label">Longitude</span><span class="value" id="longitude">—</span></div>
+  <div class="readout"><span class="label">Bus voltage</span><span class="value" id="voltage">—</span></div>
+  <div class="readout"><span class="label">Temperature</span><span class="value" id="temperature">—</span></div>
+ </section>
+ <section class="panel trajectory">
+  <h2>2D synthetic trajectory · local frame</h2>
+  <canvas id="track" aria-label="Synthetic 2D trajectory plot"></canvas>
+  <div class="readout"><span class="label">Position (simulated)</span><span class="value" id="position">—</span></div>
+ </section>
+ <section class="panel faults">
+  <h2>Virtual fault injection · local simulation only</h2>
+  <div class="controls">
+   <select id="faultSelect" aria-label="Select a virtual fault"></select>
+   <button id="toggleFault" type="button">Inject selected</button>
+   <button id="clearFaults" class="secondary" type="button">Clear all</button>
+  </div>
+  <p class="disclaimer">Multiple selections remain active concurrently. Effects update only synthetic dashboard state; no C++ engine or hardware is controlled.</p>
+  <div class="fault-status">ACTIVE INJECTIONS: <span id="activeFaults">NONE</span></div>
+  <div class="readout"><span class="label">Virtual supervisor</span><span class="value" id="state">—</span></div>
+ </section>
+ <section class="panel system">
+  <h2>System health · synthetic metrics</h2>
+  <div class="metric-grid">
+   <div class="metric">PROPULSION HEALTH<strong id="propulsionHealth">—</strong></div>
+   <div class="metric">BATTERY STATE OF CHARGE<strong id="batterySoc">—</strong></div>
+   <div class="metric">STRUCTURAL LOAD<strong id="structuralLoad">—</strong></div>
+   <div class="metric">POWER BUS<strong id="systemVoltage">—</strong></div>
+   <div class="metric">SUPERVISOR RECOVERY<strong id="recoveryGate">—</strong></div>
+   <div class="metric">ACTIVE POLICY CONFLICT<strong id="policyConflict">—</strong></div>
+  </div>
+ </section>
+ <section class="panel sensors">
+  <h2>Independent sensor monitor · 8 checks</h2>
+  <div class="table-wrap"><table id="sensorTable"><thead><tr><th>ID</th><th>CHECK</th><th>STATUS</th></tr></thead><tbody></tbody></table></div>
+ </section>
+ <section class="panel comms">
+  <h2>Communication · PQC · performance</h2>
+  <div class="metric-grid">
+   <div class="metric">LINK<strong id="linkStatus">—</strong></div>
+   <div class="metric">SNR<strong id="snr">—</strong></div>
+   <div class="metric">PACKET LOSS<strong id="packetLoss">—</strong></div>
+   <div class="metric">LINK LATENCY<strong id="linkLatency">—</strong></div>
+   <div class="metric">PQC STATUS<strong id="pqc">—</strong></div>
+   <div class="metric">STREAM / GENERATION<strong id="streamRate">—</strong></div>
+  </div>
+  <div class="readout"><span class="label">Dashboard generation latency · 200 μs is a separate SIL budget</span><span class="value" id="generationLatency">—</span></div>
+ </section>
+ <section class="panel edges">
+  <h2>Edge-case registry · 34 entities</h2>
+  <div class="table-wrap"><table id="edgeTable"><thead><tr><th>ID</th><th>DOMAIN / ENTITY</th><th>SEVERITY</th><th>RISK</th><th>RESPONSE</th></tr></thead><tbody></tbody></table></div>
+  <h2 style="margin-top:12px">Recent edge-case events</h2><div class="event-list" id="edgeEvents">No injected events</div>
+ </section>
+ <section class="panel failsafe">
+  <h2>Fail-safe registry · 15 policies</h2>
+  <div class="table-wrap"><table id="failSafeTable"><thead><tr><th>ID</th><th>POLICY</th><th>STATUS</th><th>ACTION</th></tr></thead><tbody></tbody></table></div>
+  <h2 style="margin-top:12px">Recent fail-safe events</h2><div class="event-list" id="failSafeEvents">No injected events</div>
+ </section>
+ <section class="panel integrity">
+  <h2>Navigation · stream integrity</h2>
+  <div class="readout"><span class="label">EKF covariance diagonal</span><span class="value" id="covariance">—</span></div>
+  <div class="readout"><span class="label">Telemetry sequence</span><span class="value" id="integritySequence">—</span></div>
+  <div class="readout"><span class="label">C++ engine link</span><span class="value">NOT CONNECTED</span></div>
+ </section>
+</div>
+<p class="footer">All values and injected faults are generated in memory by the local Python SIL dashboard. This display does not receive C++ engine telemetry and is not a sensor feed, validated estimator, autopilot, HIL interface, or flight display. No external CDN or internet resource is used.</p>
+</main>
+<script>
+const connection=document.getElementById('connection');
+const trackHistory=[];
+const tableRows=new Map();
+let currentTelemetry=null;
+let faultOptionsReady=false;
+const faultSelect=document.getElementById('faultSelect');
+const toggleFaultButton=document.getElementById('toggleFault');
+function canvasContext(id){
+ const canvas=document.getElementById(id);
+ const ratio=window.devicePixelRatio||1;
+ const width=canvas.clientWidth,height=canvas.clientHeight;
+ if(canvas.width!==Math.round(width*ratio)||canvas.height!==Math.round(height*ratio)){
+  canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+ }
+ const ctx=canvas.getContext('2d');ctx.setTransform(ratio,0,0,ratio,0,0);
+ return {ctx,width,height};
+}
+function drawHorizon(d){
+ const {ctx,width:w,height:h}=canvasContext('horizon'),cx=w/2,cy=h/2;
+ ctx.clearRect(0,0,w,h);ctx.save();ctx.translate(cx,cy);ctx.rotate(-d.roll_deg*Math.PI/180);
+ const pitch=d.pitch_deg*2.1;
+ ctx.fillStyle='#175b72';ctx.fillRect(-w,-h*2+pitch,w*2,h*2);
+ ctx.fillStyle='#754d32';ctx.fillRect(-w,pitch,w*2,h*2);
+ ctx.strokeStyle='#e7f0fb';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-w,pitch);ctx.lineTo(w,pitch);ctx.stroke();
+ ctx.strokeStyle='#d5e5f4';ctx.lineWidth=1;
+ for(let offset=-60;offset<=60;offset+=15){if(offset===0)continue;const y=pitch-offset*2.1;ctx.beginPath();ctx.moveTo(-22,y);ctx.lineTo(22,y);ctx.stroke();}
+ ctx.restore();ctx.strokeStyle='#f4c76a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx-37,cy);ctx.lineTo(cx-12,cy);ctx.lineTo(cx,cy+6);ctx.lineTo(cx+12,cy);ctx.lineTo(cx+37,cy);ctx.stroke();
+ ctx.strokeStyle='#71859c';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,Math.min(w,h)*.43,0,Math.PI*2);ctx.stroke();
+}
+function drawTrack(){
+ const {ctx,width:w,height:h}=canvasContext('track');ctx.clearRect(0,0,w,h);
+ ctx.strokeStyle='#263a50';ctx.lineWidth=1;
+ for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(w*i/5,0);ctx.lineTo(w*i/5,h);ctx.stroke();ctx.beginPath();ctx.moveTo(0,h*i/5);ctx.lineTo(w,h*i/5);ctx.stroke();}
+ if(trackHistory.length<2)return;
+ ctx.strokeStyle='#5ad7e8';ctx.lineWidth=2;ctx.beginPath();
+ const xs=trackHistory.map(p=>p.x),ys=trackHistory.map(p=>p.y);
+ const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+ const rangeX=maxX-minX||1e-9,rangeY=maxY-minY||1e-9,pad=14;
+ const point=p=>({x:pad+(p.x-minX)/rangeX*(w-pad*2),y:h-pad-(p.y-minY)/rangeY*(h-pad*2)});
+ trackHistory.forEach((p,i)=>{const q=point(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);});
+ ctx.stroke();const last=point(trackHistory[trackHistory.length-1]);ctx.fillStyle='#73e0a1';ctx.beginPath();ctx.arc(last.x,last.y,4,0,Math.PI*2);ctx.fill();
+}
+function updateTable(id,items,columns,keyName){
+ const table=document.getElementById(id),body=table.tBodies[0];
+ let rows=tableRows.get(id);
+ if(!rows){
+  rows=new Map();
+  for(const item of items){
+   const row=document.createElement('tr'),cells=[];
+   for(let i=0;i<columns.length;i++){const cell=document.createElement('td');row.appendChild(cell);cells.push(cell);}
+   body.appendChild(row);rows.set(item[keyName],{row,cells});
+  }
+  tableRows.set(id,rows);
+ }
+ for(const item of items){
+  const entry=rows.get(item[keyName]);if(!entry)continue;
+  const values=columns.map(column=>column.value(item));
+  values.forEach((value,index)=>{entry.cells[index].textContent=String(value);});
+  const state=item.status||item.severity||'NOMINAL';
+  entry.row.className='status-'+state;
+  for(const cell of entry.cells)cell.className='';
+  const stateIndex=columns.findIndex(column=>column.name==='status'||column.name==='severity');
+  if(stateIndex>=0)entry.cells[stateIndex].className='status-'+state;
+ }
+}
+function populateFaultOptions(data){
+ if(faultOptionsReady)return;
+ const groups=[
+  ['Scenario presets',data.fault_options.scenarios],
+  ['Edge cases · 34',data.fault_options.edges],
+  ['Fail-safe policies · 15',data.fault_options.fail_safe],
+  ['Sensor checks · 8',data.fault_options.sensors]
+ ];
+ for(const [label,options] of groups){
+  const group=document.createElement('optgroup');group.label=label;
+  for(const item of options){const option=document.createElement('option');option.value=item.key;option.textContent=item.label;group.appendChild(option);}
+  faultSelect.appendChild(group);
+ }
+ faultOptionsReady=true;
+}
+function eventLines(items,prefix){
+ if(!items.length)return 'No injected events';
+ return items.slice(-8).reverse().map(item=>
+  '#'+item.sequence+' · '+prefix+'-'+String(item.id).padStart(2,'0')+
+  ' · '+item.state+(item.propagated?' · propagated':'')
+ ).join('\n');
+}
+function updateFaultControl(){
+ if(!currentTelemetry)return;
+ const active=currentTelemetry.active_faults.includes(faultSelect.value);
+ toggleFaultButton.textContent=active?'Clear selected':'Inject selected';
+ toggleFaultButton.dataset.active=String(active);
+}
+function update(d){
+ if(d.schema_version!==2||!Array.isArray(d.edge_cases)||d.edge_cases.length!==34||
+    !Array.isArray(d.fail_safe_policies)||d.fail_safe_policies.length!==15||
+    !Array.isArray(d.sensor_checks)||d.sensor_checks.length!==8)throw Error('Telemetry schema mismatch');
+ currentTelemetry=d;
+ populateFaultOptions(d);
+ document.getElementById('sequence').textContent=d.sequence;
+ document.getElementById('roll').textContent=d.roll_deg.toFixed(1)+'°';
+ document.getElementById('pitch').textContent=d.pitch_deg.toFixed(1)+'°';
+ document.getElementById('yaw').textContent=d.yaw_deg.toFixed(1)+'°';
+ document.getElementById('airspeed').textContent=d.airspeed_m_s.toFixed(1)+' m/s';
+ document.getElementById('altitude').textContent=d.altitude_m.toFixed(1)+' m';
+ document.getElementById('latitude').textContent=d.latitude_deg.toFixed(5)+'°';
+ document.getElementById('longitude').textContent=d.longitude_deg.toFixed(5)+'°';
+ document.getElementById('position').textContent=d.latitude_deg.toFixed(4)+', '+d.longitude_deg.toFixed(4);
+ document.getElementById('voltage').textContent=d.bus_voltage_v.toFixed(1)+' V';
+ document.getElementById('temperature').textContent=d.temperature_c.toFixed(1)+' °C';
+ document.getElementById('state').textContent=d.safety_supervisor.state;
+ document.getElementById('activeFaults').textContent=d.active_faults.length?d.active_faults.join(', ').toUpperCase():'NONE';
+ document.getElementById('covariance').textContent=d.ekf_covariance.map(x=>x.toFixed(2)).join(' / ');
+ document.getElementById('integritySequence').textContent=d.sequence;
+ document.getElementById('propulsionHealth').textContent=d.system_health.propulsion_health_pct.toFixed(1)+'%';
+ document.getElementById('batterySoc').textContent=d.system_health.battery_soc_pct.toFixed(1)+'%';
+ document.getElementById('structuralLoad').textContent=d.system_health.structural_load_g.toFixed(2)+' g';
+ document.getElementById('systemVoltage').textContent=d.system_health.bus_voltage_v.toFixed(2)+' V';
+ document.getElementById('recoveryGate').textContent=d.safety_supervisor.recovery_permitted?'PERMITTED':'GATED';
+ document.getElementById('policyConflict').textContent=d.safety_supervisor.policy_conflict?'YES':'NO';
+ document.getElementById('linkStatus').textContent=d.communications.status;
+ document.getElementById('snr').textContent=d.communications.snr_db.toFixed(1)+' dB';
+ document.getElementById('packetLoss').textContent=d.communications.packet_loss_pct.toFixed(1)+'%';
+ document.getElementById('linkLatency').textContent=d.communications.latency_ms.toFixed(1)+' ms';
+ document.getElementById('pqc').textContent=d.pqc.status+' · PROVIDER '+(d.pqc.provider_available?'AVAILABLE':'UNAVAILABLE');
+ document.getElementById('streamRate').textContent=d.performance.stream_rate_hz+' Hz';
+ document.getElementById('generationLatency').textContent=d.performance.generation_latency_ms.toFixed(4)+' ms';
+ updateTable('sensorTable',d.sensor_checks,[
+  {value:item=>'SC-'+String(item.id).padStart(2,'0')},{value:item=>item.name},
+  {name:'status',value:item=>item.status}
+ ],'id');
+ updateTable('edgeTable',d.edge_cases,[
+  {value:item=>'EC-'+String(item.id).padStart(2,'0')},
+  {value:item=>item.domain+' / '+item.name},
+  {name:'severity',value:item=>item.severity},
+  {value:item=>item.risk_score.toFixed(1)},
+  {value:item=>item.response}
+ ],'id');
+ updateTable('failSafeTable',d.fail_safe_policies,[
+  {value:item=>'FS-'+String(item.id).padStart(2,'0')},{value:item=>item.name},
+  {name:'status',value:item=>item.status},{value:item=>item.action}
+ ],'id');
+ document.getElementById('edgeEvents').textContent=eventLines(d.edge_events,'EC');
+ document.getElementById('failSafeEvents').textContent=eventLines(d.fail_safe_events,'FS');
+ updateFaultControl();
+ trackHistory.push({x:d.longitude_deg,y:d.latitude_deg});if(trackHistory.length>240)trackHistory.shift();
+ drawHorizon(d);drawTrack();
+}
+async function setFault(fault,enabled){
+ toggleFaultButton.disabled=true;
+ try{
+  const response=await fetch('/api/fault',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fault,enabled})});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const result=await response.json();
+  if(currentTelemetry)currentTelemetry.active_faults=result.active_faults;
+  updateFaultControl();
+ }catch(error){connection.textContent='LOCAL SIL CONTROL ERROR: '+error.message;connection.classList.add('offline');}
+ finally{toggleFaultButton.disabled=false;}
+}
+toggleFaultButton.addEventListener('click',()=>{
+ if(faultSelect.value&&currentTelemetry){
+  setFault(faultSelect.value,!currentTelemetry.active_faults.includes(faultSelect.value));
+ }
+});
+faultSelect.addEventListener('change',updateFaultControl);
+document.getElementById('clearFaults').addEventListener('click',async()=>{
+ const button=document.getElementById('clearFaults');button.disabled=true;
+ try{
+  const response=await fetch('/api/fault/clear',{method:'POST'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const result=await response.json();
+  if(currentTelemetry)currentTelemetry.active_faults=result.active_faults;
+  updateFaultControl();
+ }catch(error){connection.textContent='LOCAL SIL CONTROL ERROR: '+error.message;connection.classList.add('offline');}
+ finally{button.disabled=false;}
+});
+function connect(){
+ const socket=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+ socket.onopen=()=>{connection.textContent='LOCAL SYNTHETIC SIL FEED · 50 HZ · NO ENGINE LINK';connection.classList.remove('offline');};
+ socket.onmessage=event=>{try{update(JSON.parse(event.data));}catch(error){connection.textContent='INVALID SIL DATA';connection.classList.add('offline');}};
+ socket.onclose=()=>{connection.textContent='SIL FEED DISCONNECTED';connection.classList.add('offline');setTimeout(connect,1000);};
+ socket.onerror=()=>socket.close();
+}
+window.addEventListener('resize',()=>{drawTrack();});
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="MinSizeRel|x64">
+      <Configuration>MinSizeRel</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="RelWithDebInfo|x64">
+      <Configuration>RelWithDebInfo</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{D90C8E8A-EAAD-33F5-BB9E-C382E77E7BE6}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>x64</Platform>
+    <ProjectName>aero_core</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">aero_core.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">aero_core</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|x64'">aero_core.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|x64'">aero_core</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\MinSizeRel\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">aero_core.dir\MinSizeRel\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">aero_core</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\RelWithDebInfo\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">aero_core.dir\RelWithDebInfo\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">aero_core</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MinSpace</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="MinSizeRel"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"MinSizeRel\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck></BufferSecurityCheck>
+      <CallingConvention></CallingConvention>
+      <ConformanceMode>true</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <FloatingPointModel></FloatingPointModel>
+      <ForceConformanceInForLoopScope></ForceConformanceInForLoopScope>
+      <InlineFunctionExpansion>OnlyExplicitInline</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RemoveUnreferencedCodeData></RemoveUnreferencedCodeData>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <TreatWChar_tAsBuiltInType></TreatWChar_tAsBuiltInType>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level4</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR="RelWithDebInfo"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CMAKE_INTDIR=\"RelWithDebInfo\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:x64</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\CMakeLists.txt">
+      <UseUtf8Encoding>Always</UseUtf8Encoding>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Building Custom Rule C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ACER/OneDrive/Desktop/Autonomous_drone -BC:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build --check-stamp-file C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeCXXCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeRCCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeSystem.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Building Custom Rule C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='Release|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ACER/OneDrive/Desktop/Autonomous_drone -BC:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build --check-stamp-file C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeCXXCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeRCCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeSystem.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='Release|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='Release|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">Building Custom Rule C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ACER/OneDrive/Desktop/Autonomous_drone -BC:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build --check-stamp-file C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeCXXCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeRCCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeSystem.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='MinSizeRel|x64'">false</LinkObjects>
+      <Message Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">Building Custom Rule C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/CMakeLists.txt</Message>
+      <Command Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ACER/OneDrive/Desktop/Autonomous_drone -BC:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build --check-stamp-file C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build/CMakeFiles/generate.stamp
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal &amp; call :cmErrorLevel %errorlevel% &amp; goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd</Command>
+      <AdditionalInputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCXXInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeCommonLanguageInclude.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeGenericSystem.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeInitializeConfigs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeLanguageInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeRCInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\CMakeSystemSpecificInitialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\CMakeCommonCompilerMacros.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Compiler\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindOpenSSL.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageHandleStandardArgs.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\FindPackageMessage.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCXXLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Internal\CMakeCommonLinkerInformation.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Linker\MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Linker\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-Initialize.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC-CXX.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows-MSVC.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\Windows.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\Platform\WindowsPaths.cmake;C:\Program Files\CMake\share\cmake-4.5\Modules\SelectLibraryConfigurations.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeCXXCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeRCCompiler.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\4.5.0-rc2\CMakeSystem.cmake;C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\cmake.verify_globs;%(AdditionalInputs)</AdditionalInputs>
+      <Outputs Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\CMakeFiles\generate.stamp</Outputs>
+      <LinkObjects Condition="'$(Configuration)|$(Platform)'=='RelWithDebInfo|x64'">false</LinkObjects>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\bsp\dma_controller.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\bsp\uart_driver.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\dashboard_visualizer\telemetry_streamer.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\bootstrap.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\decision_engine\engine.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\decision_engine\state_machine.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\flight_dynamics\control_allocation.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\flight_dynamics\six_dof.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\health_intelligence\health_monitor.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\kalman_filter.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\navigation_ekf.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\sensor_diagnostics.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\tercom_eval.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\speed_profiler\throttle_profiler.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\actuator_stutter.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\cabin_press.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\canard_jam.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\gforce_stabil.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\rcs_trim.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\rudder_pressure.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\ddos_defense.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\fog_blocking.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\gps_spoof.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\link_blackout.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\optical_miss.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\rf_jamming.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\external_warning_input.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\optical_sensor_protection.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\passive_optical_quality.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\rf_environment_monitor.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\thermal_sensor_health.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\transponder_health.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\battery_load.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\emp_reset.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\gyro_matrix.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\payload_interlock.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\pre_shared_pqc.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\rough_terrain.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\swarm_deviation.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\anti_ice.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\baro_drift.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\bird_strike.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\engine_stall.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\fuel_leak.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\secondary_accel.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\wind_shear.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\zero_glide.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\registry.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\sensor_integrity\sensor_timestamp.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\actuator_seizure.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\bus_isolation.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\hardware_deadlock.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\init.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\policy_adapters.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\power_grid_trip.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\rtos_panic.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\safe_abort_guide.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\safety_registry.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\sensor_blackout.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\authentication.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\clock_sync.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\configuration_gate.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\invalid_numeric.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\resource_guard.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\telemetry_age.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\watchdog_selftest.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\thermal_limit.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\mission\mission_executor.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\mission\route_planner.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\platform\host_hardware_adapter.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\platform\telemetry_frame_codec.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\research\edge_case_monitor.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\research\research_suite.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\safety_independent\independent_monitor.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\security\hardware_enclave.cpp" />
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\security\pqc_crypto.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\ZERO_CHECK.vcxproj">
+      <Project>{BA6E5F73-FF97-3C03-88E9-D177B22FE86F}</Project>
+      <Name>ZERO_CHECK</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

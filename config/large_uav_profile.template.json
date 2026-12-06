@@ -1,0 +1,57 @@
+{
+  "profile_schema": "aero-research-airframe-profile/1.0",
+  "profile_status": "UNPOPULATED_TEMPLATE_NOT_A_FLIGHT_CONFIGURATION",
+  "airframe": {
+    "platform_name": null,
+    "configuration_revision": null,
+    "gross_mass_kg": null,
+    "empty_mass_kg": null,
+    "payload_mass_limit_kg": null,
+    "center_of_gravity_body_m": null,
+    "reference_area_m2": null,
+    "reference_span_m": null,
+    "reference_chord_m": null
+  },
+  "inertia_tensor_body_kg_m2": {
+    "ixx": null,
+    "iyy": null,
+    "izz": null,
+    "ixz": null
+  },
+  "propulsion": {
+    "architecture": null,
+    "rated_power_kw": null,
+    "fuel_or_energy_type": null,
+    "propulsion_model_revision": null
+  },
+  "aerodynamics": {
+    "coefficient_database_revision": null,
+    "validated_angle_of_attack_envelope_deg": null,
+    "validated_mach_envelope": null,
+    "validated_altitude_envelope_m": null,
+    "wind_tunnel_or_flight_test_reference": null
+  },
+  "navigation_and_sensors": {
+    "imu_model_and_revision": null,
+    "barometer_model_and_revision": null,
+    "gnss_receiver_model_and_revision": null,
+    "other_sensor_models": []
+  },
+  "communications": {
+    "radio_model_and_band": null,
+    "link_budget_reference": null,
+    "antenna_configuration_revision": null
+  },
+  "safety": {
+    "hazard_analysis_reference": null,
+    "approved_safe_state_definition": null,
+    "independent_safety_reviewer": null,
+    "test_authority": null
+  },
+  "data_provenance": {
+    "prepared_by": null,
+    "reviewed_by": null,
+    "date_utc": null,
+    "source_document_hashes": []
+  }
+}

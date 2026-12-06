@@ -1,0 +1,10 @@
+^C:\USERS\ACER\ONEDRIVE\DESKTOP\AUTONOMOUS_DRONE\BUILD\CMAKEFILES\BC5C391D644EECBB09D6875AEB3ACF07\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\CMake\bin\cmake.exe" -SC:/Users/ACER/OneDrive/Desktop/Autonomous_drone -BC:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build/AutonomousAerospaceResearch.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

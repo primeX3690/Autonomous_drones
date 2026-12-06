@@ -1,0 +1,42 @@
+{
+  "schema": "large-uav-concept-profile/1.0",
+  "status": "CONCEPT_ONLY_NOT_A_FLIGHT_CONFIGURATION",
+  "platform": {
+    "name": "Aero Utility-8 Concept",
+    "mission_family": [
+      "maritime_patrol_simulation",
+      "search_and_rescue",
+      "infrastructure_inspection",
+      "logistics_transfer_simulation",
+      "communications_relay_simulation"
+    ],
+    "airframe_configuration": "high-wing_twin-boom_utility_uav",
+    "crew_model": "uncrewed_research_concept"
+  },
+  "concept_geometry_m": {
+    "wingspan": 8.0,
+    "fuselage_length": 4.2,
+    "wing_root_chord": 0.90,
+    "wing_tip_chord": 0.62,
+    "tailplane_span": 2.4,
+    "fuselage_max_diameter": 0.42,
+    "payload_bay_length": 0.75,
+    "payload_bay_width": 0.42,
+    "payload_bay_height": 0.32
+  },
+  "not_yet_specified": [
+    "maximum_takeoff_mass",
+    "empty_mass",
+    "payload_limit",
+    "centre_of_gravity_envelope",
+    "validated_inertia_tensor",
+    "wing_and_tail_structural_loads",
+    "flutter_and_divergence_margins",
+    "aerodynamic_coefficients",
+    "propulsion_and_energy_system",
+    "takeoff_and_landing_performance",
+    "icing_and_marine_environment_limits",
+    "flight_termination_and_recovery_safety_case"
+  ],
+  "engineering_notice": "Geometry is for a presentation/research concept model only. It is not structurally analysed, aerodynamically validated, manufacturable release data, or authorization to build or fly. All dimensions and architecture require review by a qualified aerospace team."
+}

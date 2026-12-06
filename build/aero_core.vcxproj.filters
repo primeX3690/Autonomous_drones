@@ -1,0 +1,241 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\bsp\dma_controller.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\bsp\uart_driver.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\dashboard_visualizer\telemetry_streamer.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\bootstrap.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\decision_engine\engine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\decision_engine\state_machine.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\flight_dynamics\control_allocation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\flight_dynamics\six_dof.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\health_intelligence\health_monitor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\kalman_filter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\navigation_ekf.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\sensor_diagnostics.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\sensor_fusion\tercom_eval.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\core_ai\speed_profiler\throttle_profiler.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\actuator_stutter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\cabin_press.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\canard_jam.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\gforce_stabil.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\rcs_trim.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\airframe_structural\rudder_pressure.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\ddos_defense.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\fog_blocking.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\gps_spoof.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\link_blackout.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\optical_miss.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\comms_fault_handlers\rf_jamming.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\external_warning_input.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\optical_sensor_protection.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\passive_optical_quality.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\rf_environment_monitor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\thermal_sensor_health.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\passive_monitoring\transponder_health.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\battery_load.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\emp_reset.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\gyro_matrix.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\payload_interlock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\pre_shared_pqc.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\rough_terrain.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\payload_environment\swarm_deviation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\anti_ice.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\baro_drift.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\bird_strike.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\engine_stall.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\fuel_leak.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\secondary_accel.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\wind_shear.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\propulsion_weather\zero_glide.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\registry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\edge_handlers\sensor_integrity\sensor_timestamp.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\actuator_seizure.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\bus_isolation.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\hardware_deadlock.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\init.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\policy_adapters.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\power_grid_trip.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\rtos_panic.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\safe_abort_guide.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\safety_registry.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\sensor_blackout.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\authentication.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\clock_sync.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\configuration_gate.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\invalid_numeric.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\resource_guard.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\telemetry_age.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\system_integrity\watchdog_selftest.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\failure_modes\thermal_limit.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\mission\mission_executor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\mission\route_planner.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\platform\host_hardware_adapter.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\platform\telemetry_frame_codec.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\research\edge_case_monitor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\research\research_suite.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\safety_independent\independent_monitor.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\security\hardware_enclave.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\src\security\pqc_crypto.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{D3D2925A-4378-397C-A13A-84EE12BD7CE1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

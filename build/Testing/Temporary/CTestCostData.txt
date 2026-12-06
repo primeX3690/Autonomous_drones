@@ -1,0 +1,18 @@
+research 8 0.0111412
+crypto 8 0.0140414
+decision_engine 8 0.0100827
+edge_cases 9 0.00828893
+edge_handler_adapters 9 0.0126816
+fail_safe_adapters 9 0.00929234
+fail_safe_supervisor 9 0.00979269
+state_matrix 8 0.00920522
+latency_5khz 8 0.0152346
+mission_execution 8 0.00962575
+independent_sensor_monitor 9 0.00951067
+health_intelligence 8 0.00833159
+sensor_diagnostics 8 0.00854794
+flight_control 7 0.0116523
+navigation_ekf 7 0.0126357
+telemetry_packet 7 0.0169611
+dashboard_streamer 2 0.0426629
+---

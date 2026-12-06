@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\x64\Release\ZERO_CHECK</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\aerospace_demo.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\maritime_patrol_demo.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\mission_demo.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_crypto.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_dashboard_streamer.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_decision_engine.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_edge_cases.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_edge_handler_adapters.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_fail_safe_adapters.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_fail_safe_supervisor.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_flight_control.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_health_intelligence.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_independent_sensor_monitor.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_latency_5khz.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_mission_execution.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_navigation_ekf.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_research.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_sensor_diagnostics.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_state_matrix.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\Release\test_telemetry_packet.exe</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\build\x64\Release\ALL_BUILD</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles />
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>
