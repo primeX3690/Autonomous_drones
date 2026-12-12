@@ -1,6 +1,7 @@
 #ifndef EDGE_CASE_ADAPTERS_HPP
 #define EDGE_CASE_ADAPTERS_HPP
 #include "research/edge_case_monitor.hpp"
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <span>
@@ -92,10 +93,16 @@ struct EdgeCaseBatchDecision {
 class EdgeCaseRuntime {
 public:
     EdgeCaseBatchDecision evaluate(std::span<const EdgeCaseActivation> activations);
-    const std::vector<EdgeCaseEvent>& event_log() const { return event_log_; }
+    std::size_t event_count() const { return ring_count_; }
+    bool event_at(std::size_t chronological_index, EdgeCaseEvent& entry) const;
+    // Legacy view accessor for offline inspection/tests; evaluate() never allocates.
+    const std::vector<EdgeCaseEvent>& event_log() const;
 private:
     std::uint64_t next_event_sequence_{1};
-    std::vector<EdgeCaseEvent> event_log_;
+    std::array<EdgeCaseEvent, edge_case_event_log_capacity> ring_log_{};
+    std::size_t ring_next_{0};
+    std::size_t ring_count_{0};
+    mutable std::vector<EdgeCaseEvent> legacy_event_log_cache_;
 };
 }
 #endif

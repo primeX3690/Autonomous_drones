@@ -1,0 +1,21 @@
+research 2 0.907006
+crypto 2 0.572924
+decision_engine 2 2.76831
+edge_cases 2 2.73575
+edge_handler_adapters 2 3.19005
+fail_safe_adapters 2 3.20279
+fail_safe_supervisor 2 2.30704
+state_matrix 2 2.95732
+latency_5khz 2 3.39691
+mission_execution 2 0.478682
+independent_sensor_monitor 2 0.959869
+health_intelligence 2 0.79524
+sensor_diagnostics 2 2.23705
+flight_control 2 2.8291
+navigation_ekf 2 0.518032
+telemetry_packet 2 2.33455
+dashboard_streamer 2 0.875785
+mavlink_hil_bridge 2 1.48243
+safety_interlocks 1 1.03719
+blackbox_logger 1 2.46159
+---

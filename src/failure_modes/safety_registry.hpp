@@ -74,7 +74,7 @@ struct SafetyDecision {
     bool safe_state_verified{false};
     std::uint64_t event_sequence{0};
     std::array<FailSafeResult, fail_safe_policy_count> results{};
-    std::string summary{"All software safety monitors nominal"};
+    const char* summary{"All software safety monitors nominal"};
 };
 
 struct SafetyEvent {

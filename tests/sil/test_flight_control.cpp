@@ -2,6 +2,7 @@
 #undef NDEBUG
 #endif
 #include "core_ai/flight_dynamics/control_allocation.hpp"
+#include "platform/realtime_timer.hpp"
 #include <algorithm>
 #include <cassert>
 #include <cmath>
@@ -86,5 +87,51 @@ int main() {
     assert(simulator.get_state().velocity_body_m_s.y > 0.0);
     assert(!simulator.set_wind_velocity_ned_m_s(
         {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0}));
+
+    // WPCA Battle-Damage ControlMixer verification (Quad-X & Hexa-X).
+    CoreAI::ControlMixer quad_mixer;
+    assert(quad_mixer.configure_quad_x(0.25, 20.0, 1.5));
+    CoreAI::MixerAllocationResult mix_res;
+    const CoreAI::VirtualControlCommand hover_cmd{0.5, -0.4, 0.3, 40.0};
+    assert(quad_mixer.allocate(hover_cmd, mix_res));
+    assert(mix_res.valid && mix_res.healthy_actuator_count == 4U);
+    assert(!mix_res.yaw_authority_shed && mix_res.roll_pitch_preserved);
+    assert(std::abs(mix_res.achieved_control.roll_moment_nm - hover_cmd.roll_moment_nm) < 1e-4);
+    assert(std::abs(mix_res.achieved_control.pitch_moment_nm - hover_cmd.pitch_moment_nm) < 1e-4);
+    assert(std::abs(mix_res.achieved_control.yaw_moment_nm - hover_cmd.yaw_moment_nm) < 1e-4);
+    assert(std::abs(mix_res.achieved_control.collective_thrust_n - hover_cmd.collective_thrust_n) < 1e-4);
+
+    // Flak hit / ESC burnout on Motor 0 (Front-Right): must preserve roll/pitch/thrust
+    // within 1 control cycle (< 200 us) with zero allocations and shed yaw gracefully.
+    assert(quad_mixer.set_actuator_health(0U, 0.0));
+    const CoreAI::VirtualControlCommand damaged_cmd{0.2, -0.2, 0.5, 24.0};
+    {
+        Platform::RealtimeAllocationGuard alloc_guard;
+        const std::uint64_t t0 = Platform::MonotonicLoopTimer::monotonic_now_ns();
+        assert(quad_mixer.allocate(damaged_cmd, mix_res));
+        const std::uint64_t elapsed_ns = Platform::MonotonicLoopTimer::monotonic_now_ns() - t0;
+        assert(!alloc_guard.violated());
+        assert(elapsed_ns < 200000ULL);
+    }
+    assert(mix_res.valid && mix_res.healthy_actuator_count == 3U);
+    assert(mix_res.commands[0] == 0.0);
+    assert(mix_res.yaw_authority_shed);
+    assert(mix_res.roll_pitch_preserved);
+    assert(std::abs(mix_res.achieved_control.roll_moment_nm - damaged_cmd.roll_moment_nm) < 1e-3);
+    assert(std::abs(mix_res.achieved_control.pitch_moment_nm - damaged_cmd.pitch_moment_nm) < 1e-3);
+    assert(std::abs(mix_res.achieved_control.collective_thrust_n - damaged_cmd.collective_thrust_n) < 1e-3);
+
+    // Hexa-X with 1 motor destroyed preserves all 4 axes (roll, pitch, yaw, thrust).
+    CoreAI::ControlMixer hexa_mixer;
+    assert(hexa_mixer.configure_hexa_x(0.35, 18.0, 1.2));
+    assert(hexa_mixer.set_actuator_health(2U, 0.0));
+    const CoreAI::VirtualControlCommand hexa_cmd{0.6, 0.5, -0.3, 45.0};
+    assert(hexa_mixer.allocate(hexa_cmd, mix_res));
+    assert(mix_res.valid && mix_res.commands[2] == 0.0);
+    assert(mix_res.roll_pitch_preserved);
+    assert(std::abs(mix_res.achieved_control.roll_moment_nm - hexa_cmd.roll_moment_nm) < 1e-2);
+    assert(std::abs(mix_res.achieved_control.pitch_moment_nm - hexa_cmd.pitch_moment_nm) < 1e-2);
+    assert(std::abs(mix_res.achieved_control.yaw_moment_nm - hexa_cmd.yaw_moment_nm) < 1e-2);
+    assert(std::abs(mix_res.achieved_control.collective_thrust_n - hexa_cmd.collective_thrust_n) < 1e-2);
     return 0;
 }

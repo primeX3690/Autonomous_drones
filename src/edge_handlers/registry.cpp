@@ -150,10 +150,9 @@ EdgeCaseBatchDecision EdgeCaseRuntime::evaluate(
         const char* domain = descriptor == nullptr ? "unknown" : descriptor->domain;
         const std::uint64_t sequence = next_event_sequence_++;
         decision.event_sequence = sequence;
-        if (event_log_.size() == edge_case_event_log_capacity) {
-            event_log_.erase(event_log_.begin());
-        }
-        event_log_.push_back({sequence, activation.id, domain, result});
+        ring_log_[ring_next_] = {sequence, activation.id, domain, result};
+        ring_next_ = (ring_next_ + 1U) % edge_case_event_log_capacity;
+        if (ring_count_ < edge_case_event_log_capacity) ++ring_count_;
 
         if (result.input_valid) {
             maximum_risk = std::max(maximum_risk, result.risk_score);
@@ -216,6 +215,26 @@ EdgeCaseBatchDecision EdgeCaseRuntime::evaluate(
         decision.recovery = EdgeRecoveryState::Advisory;
     }
     return decision;
+}
+
+bool EdgeCaseRuntime::event_at(std::size_t chronological_index, EdgeCaseEvent& entry) const {
+    if (chronological_index >= ring_count_) return false;
+    const std::size_t oldest =
+        (ring_next_ + edge_case_event_log_capacity - ring_count_) % edge_case_event_log_capacity;
+    entry = ring_log_[(oldest + chronological_index) % edge_case_event_log_capacity];
+    return true;
+}
+
+const std::vector<EdgeCaseEvent>& EdgeCaseRuntime::event_log() const {
+    legacy_event_log_cache_.clear();
+    legacy_event_log_cache_.reserve(ring_count_);
+    for (std::size_t i = 0U; i < ring_count_; ++i) {
+        EdgeCaseEvent entry{};
+        if (event_at(i, entry)) {
+            legacy_event_log_cache_.push_back(entry);
+        }
+    }
+    return legacy_event_log_cache_;
 }
 
 void init_all_handlers() {}

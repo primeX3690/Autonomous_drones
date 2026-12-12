@@ -1,0 +1,17 @@
+1:research
+2:crypto
+3:decision_engine
+4:edge_cases
+5:edge_handler_adapters
+6:fail_safe_adapters
+7:fail_safe_supervisor
+8:state_matrix
+9:latency_5khz
+10:mission_execution
+11:independent_sensor_monitor
+12:health_intelligence
+13:sensor_diagnostics
+14:flight_control
+15:navigation_ekf
+16:telemetry_packet
+17:dashboard_streamer

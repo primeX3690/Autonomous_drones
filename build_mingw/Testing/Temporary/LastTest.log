@@ -1,0 +1,307 @@
+Start testing: Dec 12 17:15 India Standard Time
+----------------------------------------------------------
+1/20 Testing: research
+1/20 Test: research
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_research.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"research" start time: Dec 12 17:15 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.81 sec
+----------------------------------------------------------
+Test Passed.
+"research" end time: Dec 12 17:15 India Standard Time
+"research" time elapsed: 00:00:01
+----------------------------------------------------------
+
+2/20 Testing: crypto
+2/20 Test: crypto
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_crypto.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"crypto" start time: Dec 12 17:15 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.15 sec
+----------------------------------------------------------
+Test Passed.
+"crypto" end time: Dec 12 17:15 India Standard Time
+"crypto" time elapsed: 00:00:01
+----------------------------------------------------------
+
+3/20 Testing: decision_engine
+3/20 Test: decision_engine
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_decision_engine.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"decision_engine" start time: Dec 12 17:15 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   5.54 sec
+----------------------------------------------------------
+Test Passed.
+"decision_engine" end time: Dec 12 17:15 India Standard Time
+"decision_engine" time elapsed: 00:00:05
+----------------------------------------------------------
+
+4/20 Testing: edge_cases
+4/20 Test: edge_cases
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_edge_cases.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"edge_cases" start time: Dec 12 17:15 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   5.47 sec
+----------------------------------------------------------
+Test Passed.
+"edge_cases" end time: Dec 12 17:15 India Standard Time
+"edge_cases" time elapsed: 00:00:05
+----------------------------------------------------------
+
+5/20 Testing: edge_handler_adapters
+5/20 Test: edge_handler_adapters
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_edge_handler_adapters.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"edge_handler_adapters" start time: Dec 12 17:15 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   6.38 sec
+----------------------------------------------------------
+Test Passed.
+"edge_handler_adapters" end time: Dec 12 17:15 India Standard Time
+"edge_handler_adapters" time elapsed: 00:00:06
+----------------------------------------------------------
+
+6/20 Testing: fail_safe_adapters
+6/20 Test: fail_safe_adapters
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_fail_safe_adapters.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"fail_safe_adapters" start time: Dec 12 17:15 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   6.41 sec
+----------------------------------------------------------
+Test Passed.
+"fail_safe_adapters" end time: Dec 12 17:15 India Standard Time
+"fail_safe_adapters" time elapsed: 00:00:06
+----------------------------------------------------------
+
+7/20 Testing: fail_safe_supervisor
+7/20 Test: fail_safe_supervisor
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_fail_safe_supervisor.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"fail_safe_supervisor" start time: Dec 12 17:15 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   4.61 sec
+----------------------------------------------------------
+Test Passed.
+"fail_safe_supervisor" end time: Dec 12 17:16 India Standard Time
+"fail_safe_supervisor" time elapsed: 00:00:04
+----------------------------------------------------------
+
+8/20 Testing: state_matrix
+8/20 Test: state_matrix
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_state_matrix.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"state_matrix" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   5.91 sec
+----------------------------------------------------------
+Test Passed.
+"state_matrix" end time: Dec 12 17:16 India Standard Time
+"state_matrix" time elapsed: 00:00:05
+----------------------------------------------------------
+
+9/20 Testing: latency_5khz
+9/20 Test: latency_5khz
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_latency_5khz.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"latency_5khz" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+SIL 5kHz fast loop (zero-alloc=0): avg=8.479 us, p99=12.6 us, max=3817.1 us, budget=200 us
+<end of output>
+Test time =   6.79 sec
+----------------------------------------------------------
+Test Passed.
+"latency_5khz" end time: Dec 12 17:16 India Standard Time
+"latency_5khz" time elapsed: 00:00:06
+----------------------------------------------------------
+
+10/20 Testing: mission_execution
+10/20 Test: mission_execution
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_mission_execution.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"mission_execution" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   0.96 sec
+----------------------------------------------------------
+Test Passed.
+"mission_execution" end time: Dec 12 17:16 India Standard Time
+"mission_execution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/20 Testing: independent_sensor_monitor
+11/20 Test: independent_sensor_monitor
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_independent_sensor_monitor.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"independent_sensor_monitor" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.92 sec
+----------------------------------------------------------
+Test Passed.
+"independent_sensor_monitor" end time: Dec 12 17:16 India Standard Time
+"independent_sensor_monitor" time elapsed: 00:00:01
+----------------------------------------------------------
+
+12/20 Testing: health_intelligence
+12/20 Test: health_intelligence
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_health_intelligence.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"health_intelligence" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.59 sec
+----------------------------------------------------------
+Test Passed.
+"health_intelligence" end time: Dec 12 17:16 India Standard Time
+"health_intelligence" time elapsed: 00:00:01
+----------------------------------------------------------
+
+13/20 Testing: sensor_diagnostics
+13/20 Test: sensor_diagnostics
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_sensor_diagnostics.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"sensor_diagnostics" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   4.47 sec
+----------------------------------------------------------
+Test Passed.
+"sensor_diagnostics" end time: Dec 12 17:16 India Standard Time
+"sensor_diagnostics" time elapsed: 00:00:04
+----------------------------------------------------------
+
+14/20 Testing: flight_control
+14/20 Test: flight_control
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_flight_control.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"flight_control" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   5.66 sec
+----------------------------------------------------------
+Test Passed.
+"flight_control" end time: Dec 12 17:16 India Standard Time
+"flight_control" time elapsed: 00:00:05
+----------------------------------------------------------
+
+15/20 Testing: navigation_ekf
+15/20 Test: navigation_ekf
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_navigation_ekf.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"navigation_ekf" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"navigation_ekf" end time: Dec 12 17:16 India Standard Time
+"navigation_ekf" time elapsed: 00:00:01
+----------------------------------------------------------
+
+16/20 Testing: telemetry_packet
+16/20 Test: telemetry_packet
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_telemetry_packet.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"telemetry_packet" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   4.67 sec
+----------------------------------------------------------
+Test Passed.
+"telemetry_packet" end time: Dec 12 17:16 India Standard Time
+"telemetry_packet" time elapsed: 00:00:04
+----------------------------------------------------------
+
+17/20 Testing: dashboard_streamer
+17/20 Test: dashboard_streamer
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_dashboard_streamer.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"dashboard_streamer" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.75 sec
+----------------------------------------------------------
+Test Passed.
+"dashboard_streamer" end time: Dec 12 17:16 India Standard Time
+"dashboard_streamer" time elapsed: 00:00:01
+----------------------------------------------------------
+
+18/20 Testing: mavlink_hil_bridge
+18/20 Test: mavlink_hil_bridge
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_mavlink_hil_bridge.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"mavlink_hil_bridge" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.96 sec
+----------------------------------------------------------
+Test Passed.
+"mavlink_hil_bridge" end time: Dec 12 17:16 India Standard Time
+"mavlink_hil_bridge" time elapsed: 00:00:02
+----------------------------------------------------------
+
+19/20 Testing: safety_interlocks
+19/20 Test: safety_interlocks
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_safety_interlocks.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"safety_interlocks" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   1.04 sec
+----------------------------------------------------------
+Test Passed.
+"safety_interlocks" end time: Dec 12 17:16 India Standard Time
+"safety_interlocks" time elapsed: 00:00:01
+----------------------------------------------------------
+
+20/20 Testing: blackbox_logger
+20/20 Test: blackbox_logger
+Command: "C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw/test_blackbox_logger.exe"
+Directory: C:/Users/ACER/OneDrive/Desktop/Autonomous_drone/build_mingw
+"blackbox_logger" start time: Dec 12 17:16 India Standard Time
+Output:
+----------------------------------------------------------
+<end of output>
+Test time =   2.46 sec
+----------------------------------------------------------
+Test Passed.
+"blackbox_logger" end time: Dec 12 17:16 India Standard Time
+"blackbox_logger" time elapsed: 00:00:02
+----------------------------------------------------------
+
+End testing: Dec 12 17:16 India Standard Time
+
+crypto-unavailable =   1.15 sec*proc
+

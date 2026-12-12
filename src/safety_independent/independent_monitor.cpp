@@ -6,8 +6,18 @@ namespace SafetyIndependent {
 MonitorResult IndependentSensorMonitor::validate(const SensorSample& sample,
                                                    const SensorLimits& limits,
                                                    std::uint64_t now_ms) {
-    const auto source = sources_.find(sample.source_id);
-    const SourceState* previous = source == sources_.end() ? nullptr : &source->second;
+    SourceState* existing = nullptr;
+    SourceState* free_slot = nullptr;
+    for (auto& slot : sources_) {
+        if (slot.occupied && slot.source_id == sample.source_id) {
+            existing = &slot;
+            break;
+        }
+        if (!slot.occupied && free_slot == nullptr) {
+            free_slot = &slot;
+        }
+    }
+    const SourceState* previous = existing;
     const bool finite_value = std::isfinite(sample.value);
     const bool valid_limits = std::isfinite(limits.minimum_value) &&
                               std::isfinite(limits.maximum_value) &&
@@ -25,7 +35,8 @@ MonitorResult IndependentSensorMonitor::validate(const SensorSample& sample,
     const bool authenticated = !limits.authentication_required || sample.authenticated;
     const bool source_matches = sample.source_id != 0 &&
         (limits.expected_source_id == 0 ||
-         sample.source_id == limits.expected_source_id);
+         sample.source_id == limits.expected_source_id) &&
+        (existing != nullptr || free_slot != nullptr);
 
     MonitorResult result;
     result.checks = {
@@ -60,10 +71,11 @@ MonitorResult IndependentSensorMonitor::validate(const SensorSample& sample,
         }
     }
 
-    auto& state = sources_[sample.source_id];
-    state.last_sequence = sample.sequence;
-    state.last_timestamp_ms = sample.timestamp_ms;
-    state.initialized = true;
+    SourceState* target = existing != nullptr ? existing : free_slot;
+    target->source_id = sample.source_id;
+    target->last_sequence = sample.sequence;
+    target->last_timestamp_ms = sample.timestamp_ms;
+    target->occupied = true;
     result.verdict = Verdict::Accept;
     result.accepted = true;
     result.hold_recommended = false;
@@ -72,7 +84,12 @@ MonitorResult IndependentSensorMonitor::validate(const SensorSample& sample,
 }
 
 void IndependentSensorMonitor::reset_source(std::uint32_t source_id) {
-    sources_.erase(source_id);
+    for (auto& slot : sources_) {
+        if (slot.occupied && slot.source_id == source_id) {
+            slot = SourceState{};
+            return;
+        }
+    }
 }
 
 } // namespace SafetyIndependent

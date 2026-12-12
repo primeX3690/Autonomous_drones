@@ -4,8 +4,6 @@
 #include <array>
 #include <cstddef>
 #include <cstdint>
-#include <string>
-#include <unordered_map>
 
 namespace SafetyIndependent {
 
@@ -64,13 +62,20 @@ struct MonitorResult {
 // edge-case evaluator or SafetySupervisor and has no flight-control outputs.
 class IndependentSensorMonitor {
 public:
+    static constexpr std::size_t max_tracked_sources = 64U;
+
     MonitorResult validate(const SensorSample& sample,
                            const SensorLimits& limits,
                            std::uint64_t now_ms);
     void reset_source(std::uint32_t source_id);
 private:
-    struct SourceState { std::uint64_t last_sequence{0}; std::uint64_t last_timestamp_ms{0}; bool initialized{false}; };
-    std::unordered_map<std::uint32_t, SourceState> sources_;
+    struct SourceState {
+        std::uint32_t source_id{0};
+        std::uint64_t last_sequence{0};
+        std::uint64_t last_timestamp_ms{0};
+        bool occupied{false};
+    };
+    std::array<SourceState, max_tracked_sources> sources_{};
 };
 
 } // namespace SafetyIndependent
