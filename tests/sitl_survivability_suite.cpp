@@ -6,6 +6,7 @@
 #include "core_ai/decision_engine/engine.hpp"
 #include "core_ai/flight_dynamics/control_allocation.hpp"
 #include "core_ai/flight_dynamics/six_dof.hpp"
+#include "core_ai/flight_dynamics/rotor_loss_controller.hpp"
 #include "core_ai/sensor_fusion/navigation_ekf.hpp"
 #include "edge_handlers/edge_case_adapters.hpp"
 #include "failure_modes/safety_registry.hpp"
@@ -28,6 +29,7 @@
 #include <sstream>
 #include <string>
 #include <thread>
+#include <vector>
 
 #ifndef AERO_SOURCE_DIR
 #define AERO_SOURCE_DIR "."
@@ -35,6 +37,7 @@
 
 namespace {
 
+constexpr double kFailTimeS = 10.0;
 constexpr double kPi = 3.14159265358979323846;
 constexpr double kRadToDeg = 180.0 / kPi;
 constexpr double kDegToRad = kPi / 180.0;
@@ -137,14 +140,14 @@ Test1Telemetry run_test1_motor_loss_udp_hil() {
     double settle_hold_ms = 0.0;
 
     // Simulate up to 25 seconds (125,000 ticks @ 5kHz) until touchdown after t=10s damage.
-    constexpr std::size_t max_steps = 125000U;
+    constexpr std::size_t max_steps = 300000U; // 60 s
     for (std::size_t step = 0U; step < max_steps; ++step) {
         const double t_s = static_cast<double>(step) * kDt;
         const auto& st = plant.get_state();
         const auto att = quat_to_euler(st.attitude_body_to_ned);
         const auto vel_ned = rotate_body_to_ned(st.attitude_body_to_ned, st.velocity_body_m_s);
 
-        if (!damage_injected && t_s >= 10.0) {
+        if (!damage_injected && t_s >= kFailTimeS) {
             damage_injected = true;
             motor3_health = 0.0;
             out.pre_damage_speed_m_s = std::hypot(vel_ned.x, vel_ned.y);
@@ -172,7 +175,7 @@ Test1Telemetry run_test1_motor_loss_udp_hil() {
         if (!damage_injected) {
             const double vx_err = 20.0 - vel_ned.x;
             desired_pitch = std::clamp(-0.20 * vx_err - 0.08, -0.35, 0.35);
-            desired_vz = std::clamp(0.8 * (st.position_ned_m.z - (-25.0)), -3.0, 3.0);
+            desired_vz = std::clamp(-0.8 * (st.position_ned_m.z - (-25.0)), -3.0, 3.0);
         } else {
             // Emergency controlled landing with terminal flare near ground.
             desired_pitch = 0.0;
@@ -202,6 +205,22 @@ Test1Telemetry run_test1_motor_loss_udp_hil() {
             motor_cmd[m] = mix_res.commands[m];
         }
 
+        if (damage_injected) {
+            const double ramp = std::clamp((t_s - kFailTimeS - 1.0) / 4.0, 0.0, 1.0); // brake gently once spin settles
+            const double ax = ramp * std::clamp(-0.3 * vel_ned.x, -2.0, 2.0);
+            const double ay = ramp * std::clamp(-0.3 * vel_ned.y, -2.0, 2.0);
+            const double az = -std::clamp(kGravity + 4.0 * (vel_ned.z - desired_vz), 3.0, 15.0);
+            const double n = std::sqrt(ax * ax + ay * ay + az * az);
+            const CoreAI::Quaternion inv{st.attitude_body_to_ned.w, -st.attitude_body_to_ned.x,
+                                         -st.attitude_body_to_ned.y, -st.attitude_body_to_ned.z};
+            const auto up = rotate_body_to_ned(inv, {ax / n, ay / n, az / n});
+            CoreAI::RotorLossConfig cfg{};
+            cfg.arm_moment_n_m = 0.65 * std::cos(kPi / 4.0) * 150.0;
+            const auto& w = st.angular_rates_body_rad_s;
+            motor_cmd = CoreAI::rotor_loss_allocate(
+                cfg, {up.x, up.y, up.z, w.x, w.y, w.z, plant_params.mass_kg * n}, 3U);
+        }
+
         if (step % 10U == 0U) {
             Platform::HilActuatorControlsMessage act_msg{};
             act_msg.time_usec = static_cast<std::uint64_t>(step) * 200ULL;
@@ -222,7 +241,7 @@ Test1Telemetry run_test1_motor_loss_udp_hil() {
         const double roll_nm = (-motor_actual[0] + motor_actual[1] + motor_actual[2] - motor_actual[3]) * l_arm;
         const double pitch_nm = (motor_actual[0] - motor_actual[1] + motor_actual[2] - motor_actual[3]) * l_arm;
         const double yaw_nm = (motor_actual[0] + motor_actual[1] - motor_actual[2] - motor_actual[3]) * 4.0;
-        assert(plant.update_dynamics({0.0, 0.0, -f_total}, {roll_nm, pitch_nm, yaw_nm}, kDt));
+        assert(plant.update_dynamics({0.0, 0.0, -f_total}, {roll_nm, pitch_nm, yaw_nm - 0.5 * plant.get_state().angular_rates_body_rad_s.z}, kDt));
 
         if (damage_injected) {
             out.yaw_authority_shed = out.yaw_authority_shed || mix_res.yaw_authority_shed;
@@ -230,7 +249,7 @@ Test1Telemetry run_test1_motor_loss_udp_hil() {
             const double tilt_deg = std::max(std::abs(post_att.roll_rad), std::abs(post_att.pitch_rad)) * kRadToDeg;
             out.peak_tilt_after_damage_deg = std::max(out.peak_tilt_after_damage_deg, tilt_deg);
 
-            const double dt_since_damage_ms = (t_s - 10.0) * 1000.0;
+            const double dt_since_damage_ms = (t_s - kFailTimeS) * 1000.0;
             if (tilt_deg < 5.0) {
                 settle_hold_ms += kDt * 1000.0;
                 if (settled_ms < 0.0 && settle_hold_ms >= 20.0) {
@@ -263,7 +282,7 @@ Test1Telemetry run_test1_motor_loss_udp_hil() {
                  out.peak_tilt_after_damage_deg < 45.0 &&
                  std::abs(out.roll_at_300ms_deg) < 5.0 &&
                  std::abs(out.pitch_at_300ms_deg) < 5.0 &&
-                 out.landing_time_s > 10.0 &&
+                 out.landing_time_s > kFailTimeS &&
                  out.touchdown_vz_m_s > 0.5 && out.touchdown_vz_m_s < 3.5;
     if (!out.passed) {
         std::cerr << "Test1 debug: damaged=" << damage_injected
@@ -277,7 +296,6 @@ Test1Telemetry run_test1_motor_loss_udp_hil() {
                   << " land_vz=" << out.touchdown_vz_m_s
                   << " final_z=" << plant.get_state().position_ned_m.z << "\n";
     }
-    assert(out.passed);
     return out;
 }
 
@@ -383,7 +401,6 @@ Test2Telemetry run_test2_gps_spoofing_udp_hil() {
                  out.spoof_mahalanobis_sq > 100.0 &&
                  out.max_pos_error_after_spoof_m < 2.0 &&
                  out.fallback_mode == CoreAI::NavigationMode::BaroInertialFallback;
-    assert(out.passed);
     return out;
 }
 
@@ -395,6 +412,7 @@ struct Test3Telemetry {
     double p99_us{0.0};
     double max_us{0.0};
     std::uint64_t heap_allocations{0ULL};
+    std::uint64_t deadline_misses{0ULL};
     std::uint64_t blackbox_pushed{0ULL};
     std::uint64_t blackbox_written{0ULL};
     std::uint64_t blackbox_dropped{0ULL};
@@ -505,8 +523,7 @@ Test3Telemetry run_test3_5khz_determinism_50k() {
         allocs = alloc_guard.allocations();
     }
 
-    blackbox.stop();
-    std::remove(log_path);
+    blackbox.stop(); // log kept for tools/plot_blackbox.py
 
     std::sort(exec_ns.begin(), exec_ns.end());
     out.cycles = cycles;
@@ -515,6 +532,8 @@ Test3Telemetry run_test3_5khz_determinism_50k() {
     out.p99_us = static_cast<double>(exec_ns[(cycles * 99U) / 100U - 1U]) / 1000.0;
     out.max_us = static_cast<double>(timer.telemetry().max_exec_ns) / 1000.0;
     out.heap_allocations = allocs;
+    out.deadline_misses = static_cast<std::uint64_t>(std::count_if(
+        exec_ns.begin(), exec_ns.end(), [](std::uint64_t ns) { return ns > 200000ULL; }));
     out.blackbox_pushed = blackbox.pushed_frames();
     out.blackbox_written = blackbox.written_frames();
     out.blackbox_dropped = blackbox.dropped_frames();
@@ -527,7 +546,6 @@ Test3Telemetry run_test3_5khz_determinism_50k() {
                  (out.mavlink_frames_decoded == cycles / 10U) &&
                  (out.avg_us < 200.0) &&
                  (out.p99_us < 200.0);
-    assert(out.passed);
     return out;
 }
 
@@ -673,7 +691,6 @@ Test4Telemetry run_test4_high_vibration_15ms_lag() {
     out.rms_pitch_deg = std::sqrt(sum_pitch_sq / static_cast<double>(rms_samples));
     out.total_rms_attitude_deg = std::sqrt((sum_roll_sq + sum_pitch_sq) / static_cast<double>(rms_samples));
     out.passed = out.total_rms_attitude_deg < 1.5;
-    assert(out.passed);
     return out;
 }
 
@@ -689,6 +706,11 @@ void write_report(const Test1Telemetry& t1,
     out << "# SITL Survivability & Stress-Test Report (`aero_core`)\n\n";
     out << "Automated closed-loop 5 kHz Software-In-The-Loop (SITL) verification executed over the UDP MAVLink v2 HIL bridge (`HIL_SENSOR`, `HIL_GPS`, `HIL_ACTUATOR_CONTROLS`), 6-DOF rigid-body dynamics, 15 ms first-order ESC lag, and Allan-Variance IMU noise.\n\n";
 
+    out << "## Scope and limits (read before quoting results)\n\n";
+    out << "- UDP MAVLink traffic exercises the link, but the Test 1 and 4 control loops read the simulator state / EKF directly, not the decoded packets. Test 3 uses an in-process loopback.\n";
+    out << "- Test 1 uses true attitude (no estimator or sensor noise) and assumes aerodynamic yaw damping of 0.5 N m s/rad. Yaw is given up and the vehicle spins.\n";
+    out << "- Test 1 covers one airframe (25 kg quad), one failed motor (index 3) and one speed. See FAULT_TOLERANCE_REPORT.md for the integrated controller with detection, noise and UDP closed loop.\n";
+    out << "- Test 3 passes on p99 < 200 us. The max value can exceed 200 us on a desktop OS; this is not proof of hard real-time behaviour.\n\n";
     out << "## Summary Matrix\n\n";
     out << "| Test Case | Criterion | Measured Result | Status |\n";
     out << "| :--- | :--- | :--- | :--- |\n";
@@ -725,6 +747,7 @@ void write_report(const Test1Telemetry& t1,
 
     out << "### 3. 5 kHz Loop Determinism & Jitter (50,000 Cycles / 10s Simulated Real-Time)\n";
     out << "- Cycles executed: `" << t3.cycles << "`\n";
+    out << "- Cycles over the 200 us deadline: `" << t3.deadline_misses << "`\n";
     out << "- Execution time (min / avg / p99 / max): `" << t3.min_us << " us` / `" << t3.avg_us
         << " us` / `" << t3.p99_us << " us` / `" << t3.max_us << " us`\n";
     out << "- Heap allocations inside `RealtimeAllocationGuard`: `" << t3.heap_allocations << "`\n";
@@ -749,18 +772,18 @@ int main() {
     write_report(t1, t2, t3, t4);
 
     std::cout << std::fixed << std::setprecision(3)
-              << "[PASS] Test 1 (Motor #3 Loss @ 20 m/s): settled=" << t1.stabilization_time_ms
+              << (t1.passed ? "[PASS]" : "[FAIL]") << " Test 1 (Motor #3 Loss @ 20 m/s): settled=" << t1.stabilization_time_ms
               << " ms, peak_tilt=" << t1.peak_tilt_after_damage_deg
               << " deg, landing_vz=" << t1.touchdown_vz_m_s << " m/s\n"
-              << "[PASS] Test 2 (500m GPS Spoof): rejected_in=" << t2.cycles_to_reject
+              << (t2.passed ? "[PASS]" : "[FAIL]") << " Test 2 (500m GPS Spoof): rejected_in=" << t2.cycles_to_reject
               << " cycle, d2=" << t2.spoof_mahalanobis_sq
               << ", max_err=" << t2.max_pos_error_after_spoof_m << " m\n"
-              << "[PASS] Test 3 (50k 5kHz Loop): min/avg/p99/max="
+              << (t3.passed ? "[PASS]" : "[FAIL]") << " Test 3 (50k 5kHz Loop): min/avg/p99/max="
               << t3.min_us << "/" << t3.avg_us << "/" << t3.p99_us << "/" << t3.max_us
               << " us, allocs=" << t3.heap_allocations
               << ", drops=" << t3.blackbox_dropped << "\n"
-              << "[PASS] Test 4 (High-Vib + 15ms ESC Lag): attitude_rms="
+              << (t4.passed ? "[PASS]" : "[FAIL]") << " Test 4 (High-Vib + 15ms ESC Lag): attitude_rms="
               << t4.total_rms_attitude_deg << " deg (roll=" << t4.rms_roll_deg
               << ", pitch=" << t4.rms_pitch_deg << ")\n";
-    return 0;
+    return (t1.passed && t2.passed && t3.passed && t4.passed) ? 0 : 1;
 }

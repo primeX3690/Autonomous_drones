@@ -1,0 +1,16 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\tests\sil\test_safety_interlocks.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\ACER\OneDrive\Desktop\Autonomous_drone\CMakeLists.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{D3D2925A-4378-397C-A13A-84EE12BD7CE1}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

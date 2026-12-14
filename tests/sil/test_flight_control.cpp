@@ -88,6 +88,22 @@ int main() {
     assert(!simulator.set_wind_velocity_ned_m_s(
         {std::numeric_limits<double>::quiet_NaN(), 0.0, 0.0}));
 
+    {  // Regression: with no forces, yawing the body must not turn the velocity vector.
+        CoreAI::SixDOFSimulator spin;
+        spin.init();
+        CoreAI::SimulationParameters sp{};
+        sp.gravity_ned_m_s2 = {0.0, 0.0, 0.0};
+        assert(spin.configure(sp));
+        CoreAI::AircraftState a{};
+        a.velocity_body_m_s = {100.0, 0.0, 0.0};
+        a.angular_rates_body_rad_s = {0.0, 0.0, 1.0};
+        assert(spin.set_state(a));
+        for (int i = 0; i < 1000; ++i) assert(spin.update_dynamics({}, {}, 0.001));
+        const auto end = spin.get_state();  // 1 s: north ~100 m, east ~0 m
+        assert(std::abs(end.position_ned_m.x - 100.0) < 0.1);
+        assert(std::abs(end.position_ned_m.y) < 0.1);
+    }
+
     // WPCA Battle-Damage ControlMixer verification (Quad-X & Hexa-X).
     CoreAI::ControlMixer quad_mixer;
     assert(quad_mixer.configure_quad_x(0.25, 20.0, 1.5));

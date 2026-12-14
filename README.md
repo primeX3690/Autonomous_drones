@@ -27,6 +27,24 @@
 - **In-memory telemetry codec:** fixed 28-byte simulation-only frame encoding/decoding with sequence, timestamp, float fields and CRC32; not MAVLink and not connected to a physical port.
 - **Preliminary sizing tool:** planform metrics plus optional point-mass CG/inertia, payload fit, assumed parabolic drag polar, idealized static load, and constant-cruise energy/range estimates from declared assumptions; not a validated flight envelope, structure, or propulsion design.
 
+## Motor-loss fault tolerance (SITL)
+
+`core_ai/flight_dynamics/fault_tolerant_quad.hpp` detects one failed motor from ESC feedback (8 ms) and lands on the other three using a weighted pseudo-inverse allocator (roll/pitch 1.0, yaw 0.02). All randomised runs land with tilt below 75 deg. Tilt stays at or below 45 deg in 900/900 runs **only when motor lag is 20 ms or less**; with 10-30 ms lag the worst case is about 52 deg. Measure real motor lag before relying on this. See `docs/FAULT_TOLERANCE_REPORT.md`.
+
+## Airframe profiles and fixed-wing UAV (SITL)
+
+`airframe_demo quad` or `airframe_demo fixed-wing` selects a profile. The 1,500 kg civilian cargo/survey model (500-3000 m), surface reallocation, air-data dead reckoning and engine-out glide with flare are in `fixed_wing_uav.hpp`. Results: `docs/FIXED_WING_SITL_REPORT_101.md` and `_501.md`. All aerodynamic and engine values are assumed. Landing is on flat ground with no site selection.
+
+## Windows and HITL status
+
+`run_all.bat` builds, runs CTest and the Python tests. The code was checked by cross-compiling with MinGW; it has not been compiled with MSVC here. No hardware-in-the-loop run has been done, and the new fault-tolerant and fixed-wing controllers are not connected to the MAVLink HIL bridge for actuator feedback.
+
+## 6-DOF correction
+
+Earlier versions turned the velocity vector with the body during rotation. This is fixed and covered by a regression check in `test_flight_control`; results produced before the fix should not be relied on.
+
+Multirotor users of `NavigationEkf` should set `gravity_tilt_alignment = false`.
+
 ## Important interpretation of the 34 edge cases
 
 The 34 IDs each have their own descriptor, advisory/warning/critical policy values, sample-age limit, authentication requirement where applicable, and response classification. The evaluator currently consumes a normalized risk score supplied by an upstream scenario-specific monitor. It does not yet include 34 raw sensor adapters or airframe-calibrated physical detection algorithms. The included risk-score values are software policy test values, not operational flight thresholds. See `docs/EDGE_CASE_REGISTER.md`.

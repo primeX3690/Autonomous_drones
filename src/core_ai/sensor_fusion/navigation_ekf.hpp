@@ -33,6 +33,9 @@ struct NavigationSurvivabilityConfig {
     double imu_shock_jerk_limit_m_s3{250.0};
     double imu_shock_gyro_limit_rad_s{20.0};
     std::uint32_t imu_recovery_nominal_cycles{10U};
+    // Disable for thrust-borne flight: a multirotor accelerometer reads the
+    // thrust axis, not gravity, so the alignment would pull attitude to level.
+    bool gravity_tilt_alignment{true};
     double optical_flow_min_quality{0.25};
     double optical_flow_mahalanobis_gate_sq{13.816};
 };

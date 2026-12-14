@@ -116,7 +116,9 @@ bool SixDOFSimulator::update_dynamics(const Vector3D& f,const Vector3D& m,double
  const Vector3D accel_ned=add(rotate(next.attitude_body_to_ned,
                                      mul(total_force_body,1.0/params_.mass_kg)),
                               params_.gravity_ned_m_s2);
- const Vector3D v0=rotate(next.attitude_body_to_ned,state_.velocity_body_m_s);
+ // Old body velocity must be resolved with the OLD attitude; using the new one
+ // drags the velocity vector around with the airframe.
+ const Vector3D v0=rotate(state_.attitude_body_to_ned,state_.velocity_body_m_s);
  const Vector3D v1=add(v0,mul(accel_ned,dt));
  next.position_ned_m=add(state_.position_ned_m,mul(add(v0,v1),0.5*dt));
  next.velocity_body_m_s=rotate({next.attitude_body_to_ned.w,-next.attitude_body_to_ned.x,-next.attitude_body_to_ned.y,-next.attitude_body_to_ned.z},v1);

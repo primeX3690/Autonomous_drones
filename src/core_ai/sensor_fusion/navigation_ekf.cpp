@@ -358,7 +358,7 @@ bool NavigationEkf::predict_imu(const Vector3D& accel_body_m_s2,
 
     // Gentle complementary gravity-tilt alignment ONLY when specific force is near 1g and not shocked.
     const double acc_norm = vector_norm(active_acc);
-    if (!diagnostics_.imu_shock_active && std::abs(acc_norm - gravity_m_s2) < 2.0 &&
+    if (config_.gravity_tilt_alignment && !diagnostics_.imu_shock_active && std::abs(acc_norm - gravity_m_s2) < 2.0 &&
         acc_norm > 1.0) {
         const Vector3D meas_up_ned = rotate_vec(
             estimate_.attitude_body_to_ned,

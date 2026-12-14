@@ -98,7 +98,7 @@ FailsafeDecision FailsafeManager::evaluate(const FailsafeInputs& inputs) {
         ++transition_count_;
         decision.tier = current_tier_;
         decision.esc_motor_kill = true;
-        decision.parachute_deploy_trigger = true;
+        decision.parachute_deploy_trigger = inputs.armed; // never fire on the bench
         decision.transition_count = transition_count_;
         decision.reason = "Stage 2 Flight Termination: non-finite flight state";
         last_decision_ = decision;
@@ -195,7 +195,7 @@ FailsafeDecision FailsafeManager::evaluate(const FailsafeInputs& inputs) {
     switch (current_tier_) {
         case FailsafeTier::Stage2_FlightTermination:
             decision.esc_motor_kill = true;
-            decision.parachute_deploy_trigger = true;
+            decision.parachute_deploy_trigger = inputs.armed; // never fire on the bench
             decision.rtl_active = false;
             if ((decision.trigger_mask & FailsafeActuatorMultiFailure) != 0U) {
                 decision.reason = "Stage 2 Termination: multi-actuator failure -> ESC kill & parachute deploy";

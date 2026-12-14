@@ -46,3 +46,7 @@ These boolean authorization inputs are a software demonstration interface, not a
 | MF-01 | FS-01 + FS-05 + FS-11 | Combined active/propagated masks, action conflict, verified safe-hold state |
 | MF-02 | FS-07 + FS-13 + invalid monitor input | Startup-inhibit precedence, conflict report, verified state |
 | REC-01 | Clear fault, then request reset with/without authorization | Reset denied while unsafe; accepted only after observed clear and authorization |
+
+## Parachute trigger
+
+The parachute trigger is raised only while armed.
